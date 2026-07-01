@@ -1,0 +1,2 @@
+# micropython-tmp1826
+Micropython driver for the TMP1826 temperature sensor (1-wire, 0.2°C accuracy)
