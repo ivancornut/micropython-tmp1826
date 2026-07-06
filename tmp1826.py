@@ -27,6 +27,12 @@ class TMP1826:
             raise Exception("CRC error")
         return self.buf
     
+    def write_scratch(self, rom, buf):
+        self.ow.reset(True)
+        self.ow.select_rom(rom)
+        self.ow.writebyte(_WR_SCRATCH)
+        self.ow.write(buf)
+    
     def read_temp(self, rom, verbose=False):
         #t = buf[1] << 8 | buf[0] DS18B20
         buf = self.read_scratch(rom)

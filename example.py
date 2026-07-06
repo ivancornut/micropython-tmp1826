@@ -4,7 +4,7 @@ import tmp1826
 import onewire
 import binascii
 
-ow = onewire.OneWire(Pin(14)) # choose the adapted pin
+ow = onewire.OneWire(Pin(13)) # choose the adapted pin
 ow.reset() # reset the onewire bus (necessary)
 
 temps = tmp1826.TMP1826(ow) # create the tmp1826 object

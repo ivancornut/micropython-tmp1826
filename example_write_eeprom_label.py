@@ -1,0 +1,19 @@
+from machine import Pin
+import time
+import tmp1826
+import onewire
+import binascii
+
+ow = onewire.OneWire(Pin(13)) # choose the adapted pin
+ow.reset() # reset the onewire bus (necessary)
+
+temps = tmp1826.TMP1826(ow) # create the tmp1826 object
+sensors = temps.scan() # get all sensors
+print("Sensor adresses are:")
+print(sensors)
+
+temps.convert_temp()
+time.sleep(0.750) # wait for devices to measure in one shot mode
+
+for sensor in sensors:
+    temps.write_label(sensor,"030TMP1")
